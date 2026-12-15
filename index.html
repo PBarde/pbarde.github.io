@@ -278,13 +278,14 @@
         <div class="about-text">
           <p class="contact"> Machine Learning Scientist </p>
           <p style="font-size: normal"> Data-driven sequential decision-making for high-stakes systems</p>
-          <p style="font-size: normal"> Ph.D. in Deep Reinforcement Learning (Mila &amp; McGill)</p>
+          <p style="font-size: normal"> Ph.D. Deep Reinforcement Learning &ndash; Mila &amp; McGill (ECE)</p>
           <p class="email"> paul (dot) b (dot) barde (at) gmail (dot) com</p>
 
           <p class="contact">
             <a href="https://scholar.google.com/citations?user=FoxktlkAAAAJ&hl=en" target="_blank"
               rel="noopener noreferrer">Scholar</a>
             <a href="https://github.com/PBarde" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/paul-barde/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://twitter.com/paulbbarde?lang=en" target="_blank" rel="noopener noreferrer">Twitter</a>
           </p>
         </div>
@@ -406,6 +407,36 @@
             The learned agents reproduce observed paths, shelf traffic, and impulse purchases better than
             heuristic baselines, and they are the only model whose layout recommendations match those derived from
             real customer trajectories.
+          </p>
+        </div>
+
+        <!-- boaters / 3MTSim -->
+        <div class="research-capsule">
+
+          <div style="width: 40%; flex-shrink: 0; margin-right: 50px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;">
+            <img class="zoomedImage" src="boater-trajectories.png" alt="" style="width: calc(44% - 4px); height: auto;">
+            <video autoplay loop muted playsinline class="zoomedImage" src="boater-sim.mp4" style="width: calc(56% - 4px); height: auto;"></video>
+            <video autoplay loop muted playsinline class="zoomedImage" src="3mtsim-3d.mp4" style="width: 80%; height: auto;"></video>
+          </div>
+
+          <p>
+            <span class="name"> Learning to Simulate Recreational Boater Behavior to Protect the Endangered St. Lawrence Estuary Beluga </span>
+            <br>
+            <span class="authors"> Paul Barde - Postdoctoral project with Profs. Cl&eacute;ment Chion (UQO) and James Wright (Amii) </span> <br> <span
+              class="name"> Ongoing work </span> in collaboration with Camille Kowalski, Emmanuel Fernandez and Jean-Fran&ccedil;ois S&eacute;n&eacute;cal
+            <br>
+            <a href="https://drive.google.com/file/d/1o2g4M-Uwl41-ohf8Z2RMZYlZ_2iphN-p/view?usp=sharing" target="_blank"
+              rel="noopener noreferrer">Rough Technical Brief</a> (data &amp; code still not open-sourced)
+            <br>
+            <br>
+            Recreational boating is rising in the critical habitat of the endangered St. Lawrence Estuary beluga and peaks
+            during its calving season, yet pleasure boaters were missing from 3MTSim, the agent-based simulator of marine
+            traffic and whales used to evaluate navigation regulations with government and industry stakeholders.
+            Using GPS (AIS) trajectories of pleasure craft and behavioral insights from boater surveys, boaters are simulated
+            with a two-level model. At the trajectory level, boaters' dynamics are produced by an autoregressive generative
+            model learned on the GPS traces. At the interaction level, boaters react to whale encounters with a rule-based
+            module derived from boater surveys and qualitative observations.
+            This lets 3MTSim evaluate how regulations on boaters would impact belugas.
           </p>
         </div>
 
@@ -746,7 +777,7 @@
     </section> -->
 
     <footer>
-      <p>&copy; 2023 Paul Barde. All rights reserved.</p>
+      <p>&copy; <span id="updated-year">2026</span> Paul Barde. All rights reserved.</p>
     </footer>
 
 
@@ -771,6 +802,10 @@
         });
       });
     });
+
+    // Footer year follows the page's last update (GitHub Pages sends Last-Modified)
+    var updated = new Date(document.lastModified);
+    if (!isNaN(updated)) document.getElementById("updated-year").textContent = updated.getFullYear();
 
     var images = document.getElementsByClassName("zoomedImage");
     for (var i = 0; i < images.length; i++) {
